@@ -140,6 +140,131 @@ ul.you li::before{border:0;width:10px;height:10px;border-radius:50%;background:v
 .cta .btns{display:flex;flex-wrap:wrap;gap:10px;justify-content:flex-end}
 footer{padding:18px max(5vw,16px);font-size:14px;color:#7d8781;display:flex;flex-wrap:wrap;gap:6px 24px;justify-content:space-between;border-top:1px solid var(--dk2)}
 
+
+.jour{background:var(--ink)}
+.jh{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:16px 56px;align-items:end;margin-bottom:clamp(36px,5vw,64px)}
+.jh .lead{margin-bottom:0}
+.key{display:grid;gap:10px;font-size:15px}
+.key div{display:flex;gap:10px;align-items:center}
+.key i{width:14px;height:14px;border-radius:3px;flex:none}
+.jgrid{display:grid;grid-template-columns:270px minmax(0,1fr);gap:44px;align-items:start}
+.rec{position:sticky;top:86px;background:var(--dk);border:1px solid var(--dk2);border-radius:14px;padding:18px;z-index:5}
+.rhd{display:flex;gap:12px;align-items:center;margin-bottom:16px}
+.av{width:42px;height:42px;border-radius:50%;background:var(--g3);color:var(--mint);display:grid;place-items:center;font-weight:800;flex:none}
+.rhd b{display:block;line-height:1.2}
+.rhd small{display:block;font:12px "IBM Plex Mono",monospace;color:#7d8781}
+.rhd small.ms2{display:none;color:var(--acc)}
+.rec dl{margin:0;display:grid;gap:12px}
+.rec dt{font:500 11px "IBM Plex Mono",monospace;color:#7d8781;text-transform:uppercase;letter-spacing:.06em}
+.rec dd{margin:2px 0 0;font-weight:650;font-size:15px}
+.rec dd.st2{color:var(--acc)}
+.rbar{height:6px;background:var(--dk2);border-radius:3px;margin:18px 0 8px;overflow:hidden}
+.rbar i{display:block;height:100%;width:10%;background:linear-gradient(90deg,var(--mint2),var(--acc));border-radius:3px;transition:width .6s}
+.rcount{font-size:13px;color:var(--mint2)}
+.rcount b{font:700 20px "IBM Plex Mono",monospace;color:#fff;display:block}
+.rnote{font:11px "IBM Plex Mono",monospace;color:#5d6762;margin-top:12px}
+.steps{position:relative;padding-left:48px}
+.jrail{position:absolute;left:11px;top:10px;bottom:40px;width:4px;background:var(--dk2);border-radius:2px}
+.jrail i{position:absolute;inset:0;background:linear-gradient(var(--acc),var(--mint2));transform-origin:top;border-radius:2px}
+.js{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.08fr);gap:26px 40px;padding-bottom:clamp(64px,8vw,120px);align-items:start}
+.js:last-child{padding-bottom:20px}
+.jdot{position:absolute;left:-48px;top:2px;width:26px;height:26px;border-radius:50%;background:var(--ink);border:4px solid var(--dk2);display:grid;place-items:center;font:700 10px "IBM Plex Mono",monospace;color:#7d8781;transition:all .35s}
+.js.on .jdot,.js.done .jdot{border-color:var(--acc);color:var(--ink);background:var(--acc)}
+.js.on .jdot{box-shadow:0 0 0 7px rgba(61,220,151,.18)}
+.jt{font:500 13px "IBM Plex Mono",monospace;color:var(--acc);margin-bottom:8px}
+.js h3{font-size:clamp(24px,2.5vw,32px);font-weight:800;letter-spacing:-.02em;line-height:1.1;margin-bottom:12px;text-wrap:balance}
+.jp{color:rgba(255,255,255,.8);margin:0 0 16px}
+.wo{border-left:3px solid #6b4f49;background:#171b19;padding:10px 14px;font-size:15px;color:#aab3ad;margin-bottom:14px}
+.wo b{display:block;font:600 11px "IBM Plex Mono",monospace;color:#e5a08f;text-transform:uppercase;letter-spacing:.06em;margin-bottom:2px}
+.au{border-left:3px solid var(--acc);background:rgba(61,220,151,.06);padding:10px 14px;margin-bottom:14px}
+.au b{display:block;font:600 11px "IBM Plex Mono",monospace;color:var(--acc);text-transform:uppercase;letter-spacing:.06em;margin-bottom:4px}
+.au ul{list-style:none;margin:0;padding:0}
+.au li{position:relative;padding:3px 0 3px 22px;font-size:15px}
+.au li::before{content:"";position:absolute;left:2px;top:10px;width:10px;height:5px;border-left:2px solid var(--acc);border-bottom:2px solid var(--acc);transform:rotate(-45deg)}
+.yo{font-size:15px;color:var(--mint)}
+.yo b{color:#fff}
+.jm{background:radial-gradient(120% 90% at 50% 0%,#1f6145 0%,#113b29 55%,#0b2f20 100%);border:1px solid #1f4a36;border-radius:18px;padding:clamp(16px,2.6vw,30px);min-height:300px;display:grid;align-items:center}
+.mw{background:#151a18;border:1px solid var(--dk2);border-radius:12px;overflow:hidden;box-shadow:0 20px 44px rgba(0,0,0,.4)}
+.mb{display:flex;align-items:center;gap:6px;padding:9px 12px;border-bottom:1px solid var(--dk2);font:12px "IBM Plex Mono",monospace;color:#7d8781}
+.mb i{width:8px;height:8px;border-radius:50%;background:#2e3833}
+.mb span{margin-left:6px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.mb em{margin-left:auto;font-style:normal;color:var(--acc);background:rgba(61,220,151,.12);padding:1px 8px;border-radius:10px;white-space:nowrap}
+.mbody{padding:14px;display:grid;gap:9px}
+.who{display:flex;gap:12px;align-items:center;padding-bottom:6px}
+.who b{display:block}
+.who small{font:12px "IBM Plex Mono",monospace;color:#7d8781}
+.row{display:flex;justify-content:space-between;gap:12px;font-size:14px;padding:5px 0;border-bottom:1px solid #222a26}
+.row span{color:#7d8781}
+.row b{font-weight:600;text-align:right}
+.tags{display:flex;flex-wrap:wrap;gap:6px}
+.tags span{font:12px "IBM Plex Mono",monospace;background:#1f4a36;color:var(--mint);padding:3px 9px;border-radius:12px}
+.toast{background:rgba(61,220,151,.12);color:var(--acc);border:1px solid rgba(61,220,151,.3);border-radius:8px;padding:8px 11px;font:13px "IBM Plex Mono",monospace}
+.toast.gd{background:rgba(243,198,107,.1);color:var(--gold);border-color:rgba(243,198,107,.35)}
+.phone{max-width:340px;width:100%;margin:0 auto;background:#0d0f0e;border:1px solid #33403a;border-radius:30px;padding:14px 12px 18px;box-shadow:0 24px 50px rgba(0,0,0,.45)}
+.pt{text-align:center;font-weight:650;font-size:14px;padding-bottom:10px;border-bottom:1px solid #1f2622;margin-bottom:10px}
+.pt small{display:block;color:#7d8781;font-weight:400;font-size:12px}
+.pb2{display:grid;gap:8px}
+.bub{max-width:86%;padding:9px 12px;border-radius:16px;font-size:14px;line-height:1.4}
+.bub.in{background:#262e2a;color:#e8ece9;border-bottom-left-radius:4px;justify-self:start}
+.bub.out{background:var(--acc);color:var(--ink);border-bottom-right-radius:4px;justify-self:end}
+.bub small{display:block;font-size:11px;opacity:.65;margin-top:3px}
+.typ{justify-self:end;display:flex;gap:4px;padding:11px 13px;background:#1f4a36;border-radius:16px;overflow:hidden}
+.typ i{width:6px;height:6px;border-radius:50%;background:var(--mint)}
+.fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.fld{background:#1a201d;border:1px solid var(--dk2);border-radius:8px;padding:8px 10px}
+.fld span{display:block;font:11px "IBM Plex Mono",monospace;color:#7d8781}
+.fld b{font-size:14px}
+.fld.hot{border-color:var(--acc)}
+.fld.hot b{color:var(--acc)}
+.nts{display:grid;gap:10px}
+.nt{background:rgba(21,26,24,.95);border:1px solid #33403a;border-radius:14px;padding:12px 14px;display:grid;grid-template-columns:36px minmax(0,1fr);gap:12px;box-shadow:0 10px 24px rgba(0,0,0,.3)}
+.ic{width:36px;height:36px;border-radius:9px;display:grid;place-items:center;font:700 11px "IBM Plex Mono",monospace;color:var(--ink)}
+.nt b{font-size:14px}
+.nt small{float:right;color:#7d8781;font:11px "IBM Plex Mono",monospace;margin-left:8px}
+.nt p{margin:3px 0 0;font-size:13.5px;color:#b8c1bb;line-height:1.45}
+.em{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:10px;align-items:center;padding:9px 11px;border-radius:8px;background:#1a201d;font-size:14px}
+.em .d{font:11px "IBM Plex Mono",monospace;color:#7d8781;white-space:nowrap}
+.em .s{font:11px "IBM Plex Mono",monospace;color:var(--acc);white-space:nowrap}
+.em.trg{background:rgba(243,198,107,.1);border:1px solid rgba(243,198,107,.4)}
+.em.trg .s{color:var(--gold)}
+.cal{display:grid;grid-template-columns:40px repeat(6,minmax(0,1fr));gap:4px;font:11px "IBM Plex Mono",monospace;color:#7d8781;text-align:center}
+.cal>div{min-height:28px;border-radius:5px;display:grid;place-items:center}
+.cal .hd{min-height:20px}
+.cal .fr{background:#1a201d}
+.cal .bz{background:#26302b;color:#5d6762}
+.cal .sl{background:var(--acc);color:var(--ink);font-weight:700}
+.cal .op{background:#1a201d;border:1px dashed #3b4a43;color:var(--mint2)}
+.doc{background:#f4f6f3;color:var(--ink);border-radius:10px;padding:16px 18px;box-shadow:0 20px 44px rgba(0,0,0,.4);display:grid;gap:8px}
+.doc h5{margin:0;font-size:15px;font-weight:800}
+.doc h5 small{display:block;font:11px "IBM Plex Mono",monospace;color:#56615b;font-weight:400}
+.lnx{height:6px;border-radius:3px;background:#d9ded8}
+.sig{display:flex;justify-content:space-between;align-items:end;gap:10px;border-bottom:1.5px solid #9aa39e;padding-bottom:4px}
+.sig span{font:11px "IBM Plex Mono",monospace;color:#56615b}
+.sig b{font:400 24px/1 "Caveat Brush",cursive;color:#0f3d2a}
+.sig em{font:700 11px "IBM Plex Mono",monospace;font-style:normal;color:#fff;background:var(--g3);padding:2px 8px;border-radius:10px}
+.ddl{display:flex;justify-content:space-between;font-size:13px;padding:4px 0;border-bottom:1px dashed #c9cfc9}
+.ddl b{font-family:"IBM Plex Mono",monospace;font-size:12px}
+.ml{display:grid;grid-template-columns:22px minmax(0,1fr) auto;gap:10px;align-items:center;font-size:14px;padding:5px 0}
+.ml .c{width:22px;height:22px;border-radius:50%;display:grid;place-items:center;font-size:12px;font-weight:800;background:var(--acc);color:var(--ink)}
+.ml .c.p{background:none;border:2px solid var(--gold);color:var(--gold)}
+.ml .c.n{background:none;border:2px solid #3b4a43;color:#5d6762}
+.ml small{font:11px "IBM Plex Mono",monospace;color:#7d8781;white-space:nowrap}
+.bar{height:8px;border-radius:4px;background:#26302b;overflow:hidden}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--mint2),var(--acc));border-radius:4px}
+.stars{display:flex;gap:6px;justify-content:center;padding:6px 0}
+.stars span{width:34px;height:34px;border-radius:8px;border:1.5px solid #3b4a43;display:grid;place-items:center;color:var(--gold);font-size:18px}
+.loop{display:flex;align-items:center;gap:10px;font:13px "IBM Plex Mono",monospace;color:var(--mint2);justify-content:center}
+@media(max-width:1000px){
+.jh{grid-template-columns:minmax(0,1fr)}
+.jgrid{grid-template-columns:minmax(0,1fr);gap:20px}
+.rec{top:62px;padding:10px 14px;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.rec .rhd{margin:0}
+.rec dl,.rec .rcount,.rec .rnote{display:none}
+.rhd small.ms2{display:block}
+.rhd small.ms1{display:none}
+.rec .rbar{flex:1 1 120px;margin:0}
+}
+@media(max-width:760px){.js{grid-template-columns:minmax(0,1fr)}.steps{padding-left:36px}.jdot{left:-36px;width:22px;height:22px;font-size:9px;border-width:3px}.jrail{left:9px}.jm{min-height:0}}
 .sticky{position:sticky;top:90px}
 @media(max-width:960px){.sticky{position:static}.top,.det,.two{grid-template-columns:minmax(0,1fr)}.arch{grid-template-columns:minmax(0,1fr)}.flow{height:28px;width:6px;margin:6px auto}.flow i{left:0;top:-30%;width:100%;height:30%}.phase{grid-template-columns:repeat(2,minmax(0,1fr))}.cta .btns{justify-content:flex-start}}
 @media(max-width:720px){
@@ -171,7 +296,7 @@ footer{padding:18px max(5vw,16px);font-size:14px;color:#7d8781;display:flex;flex
    </div>
    <div>
     <p class="sub hl">Every lead is captured, answered in under a minute, qualified, nurtured, booked, carried from contract to close, and turned into reviews and referrals. You step in only where a person matters.</p>
-    <div class="ctl hl"><button class="b w" id="play" aria-pressed="false">&#9654; Play a lead's journey</button><button class="b ok" id="reset">Back to start</button></div>
+    <div class="ctl hl"><button class="b w" id="play" aria-pressed="false">&#9654; Play a lead's journey</button><button class="b ok" id="reset">Back to start</button><a class="b ok" href="#journey">Follow one lead &darr;</a></div>
    </div>
   </div>
   <div class="map" id="map">
@@ -184,14 +309,30 @@ footer{padding:18px max(5vw,16px);font-size:14px;color:#7d8781;display:flex;flex
 
 <section class="band paper" id="detail" aria-live="polite"><div class="wrap det" id="det"></div></section>
 
-<section class="band">
- <div class="wrap two">
-  <div class="rv sticky">
-   <h2 class="anton">One lead's path, start to keys</h2>
-   <p class="lead">What a buyer lead experiences when the whole line is running. The agent's time goes into conversations, showings and negotiation.</p>
-   <p class="note">Sample journey for illustration</p>
+<section class="band jour" id="journey">
+ <div class="wrap">
+  <div class="jh">
+   <div class="rv">
+    <h2 class="anton">Follow one lead through the system</h2>
+    <p class="lead">Meet Daniel, a buyer who enquires at 9 PM on a weeknight. Scroll to watch every step of his journey run on its own, from the first message to the referral he sends a year later.</p>
+   </div>
+   <div class="key rv">
+    <div><i style="background:#6b4f49"></i>How it usually goes without automation</div>
+    <div><i style="background:var(--acc)"></i>What the system does for you</div>
+    <div><i style="background:var(--mint)"></i>Where you step in</div>
+    <p class="note" style="margin:4px 0 0">Sample lead, names and messages for illustration</p>
+   </div>
   </div>
-  <div class="tl" id="tl"></div>
+  <div class="jgrid">
+   <aside class="rec" id="rec" aria-live="polite">
+    <div class="rhd"><div class="av">DR</div><div><b>Daniel R.</b><small class="ms1">CRM record &middot; buyer lead</small><small class="ms2" id="recS2"></small></div></div>
+    <dl><div><dt>Stage</dt><dd class="st2" id="recStage"></dd></div><div><dt>Score</dt><dd id="recScore"></dd></div><div><dt>Next action</dt><dd id="recNext"></dd></div></dl>
+    <div class="rbar"><i id="recBar"></i></div>
+    <div class="rcount"><b id="recCount">0</b>automated actions so far</div>
+    <p class="rnote">Updates as you scroll</p>
+   </aside>
+   <div class="steps" id="steps"><div class="jrail"><i id="jfill"></i></div></div>
+  </div>
  </div>
 </section>
 
@@ -301,7 +442,6 @@ const S=[
  a:["Leads by source, response time, appointments, pipeline and closings","Stale leads and stuck deals flagged","Weekly summary by email"],
  y:["A ten-minute weekly review"],t:["CRM data","Dashboard","Email"],
  l:["weekly report generated","2 stale leads flagged","summary emailed to the team"]}];
-const TL=[["Day 0, 9:02 PM","Requests a home value report","A CMA form on the website. Lead created and tagged in the CRM."],["9:03 PM","Gets a personal text and email","Sent 41 seconds after the form, at night, with no one at a desk."],["9:10 PM","Answers a few questions by text","AI learns they're buying an investment property in about 3 months, around $450k."],["9:11 PM","Agent gets a short summary","Lead routed to the right agent; lender introduction sent for pre-approval."],["Days 1 to 20","Receives matching listings","Investor drip and listing alerts keep them engaged."],["Day 21","Books a showing by text","Picks a Saturday slot from the agent's live calendar; reminders follow."],["Day 30","Offer accepted","Contract signed electronically; nine deadlines land on the calendar."],["Days 31 to 60","Kept informed to closing","Inspection, appraisal and loan milestones trigger updates to client, lender and title."],["Day 65","Leaves a review","Asked five days after closing, while the experience is fresh."],["Day 425","Gets a home anniversary note","With a value update. A referral ask follows a warm reply."]];
 const H=["Pricing conversations and listing presentations","Showings and buyer consultations","Negotiation and advice on offers","Solving issues flagged during the transaction","Approving templates and AI-written copy before it goes live","Recording your own video content","Taking over any AI conversation at any time"];
 const PH=[["Phase 1","Capture and respond","Lead capture, instant replies and AI qualification. Every lead answered in under a minute."],["Phase 2","Convert","Routing, nurture sequences and self-booking appointments."],["Phase 3","Transact","Listing launch, showings, offers and the contract-to-close tracker."],["Phase 4","Retain and grow","Reviews, referrals, the content engine and weekly reporting."]];
 
@@ -313,7 +453,6 @@ const route=document.getElementById('route'),always=document.getElementById('alw
 route.innerHTML=Z.map((z,k)=>`<div class="zone"><h3>${esc(z[0])}</h3><p class="zs">${esc(z[1])}</p><div class="stops"><span class="rail"></span>${S.map((s,i)=>s.z===k?stBtn(s,i):'').join('')}</div></div>`).join('');
 map.insertAdjacentHTML('beforeend','<div class="tok" id="tok"><svg viewBox="0 0 30 30" aria-hidden="true"><path d="M15 3 L27 13 L24 13 L24 26 L6 26 L6 13 L3 13 Z" fill="#3ddc97" stroke="#0d0f0e" stroke-width="2" stroke-linejoin="round"/><rect x="12.5" y="18" width="5" height="8" fill="#0d0f0e"/></svg></div>');
 always.insertAdjacentHTML('beforeend',S.map((s,i)=>s.z===9?stBtn(s,i):'').join(''));
-document.getElementById('tl').innerHTML=TL.map(x=>`<div class="t tr">${esc(x[0])}</div><div class="d tr"><b>${esc(x[1])}</b><span>${esc(x[2])}</span></div>`).join('');
 document.getElementById('human').innerHTML=H.map(x=>`<li class="rh">${esc(x)}</li>`).join('');
 document.getElementById('phase').innerHTML=PH.map(p=>`<div class="ph"><b>${esc(p[0])}</b><h3>${esc(p[1])}</h3><p>${esc(p[2])}</p></div>`).join('');
 
@@ -346,6 +485,62 @@ btns.forEach(b=>b.addEventListener('click',()=>{stop();show(+b.dataset.i,innerWi
 const ro=new ResizeObserver(()=>place(true));ro.observe(map);
 
 show(0,false,true);
+
+/* lead journey */
+const J=[
+{t:"Day 0 · 9:02 PM",h:"Daniel enquires about a listing",p:"He finds 12 Pine Ave on your website late on a weeknight and asks if it's still available. Most enquiries arrive outside office hours.",wo:"The enquiry sits in an inbox until morning, and by then he may already be talking to another agent.",au:["Lead created in your CRM within seconds","Tagged by source, listing and lead type","Checked against existing contacts so nothing is duplicated"],you:"Nothing yet. You're off for the evening.",m:"crm",r:["New lead","Not scored yet","Send first reply"]},
+{t:"9:02 PM · 41 seconds later",h:"He gets a personal reply in under a minute",p:"A text arrives that mentions the exact listing he asked about, written in your voice. It's a real conversation, not a generic auto-responder.",wo:"A reply the next morning, or a templated “thanks for your interest” email.",au:["Text and email sent within 60 seconds","Personalised to the listing and the source","The AI keeps the conversation going at any hour"],you:"Take over the thread any time, with one tap.",m:"sms",r:["Contacted","Not scored yet","Qualify"]},
+{t:"9:10 PM",h:"The AI qualifies him in a natural conversation",p:"A few friendly questions by text uncover what matters: timeline, budget, area, financing, and whether this is a home or an investment.",wo:"A discovery call scheduled days later, if it happens at all.",au:["Asks about timeline, budget, area and financing","Branches buyers into home or investment","Writes every answer into the right CRM fields"],you:"Read a two-line summary instead of a long thread.",m:"qual",r:["Qualified","Warm · investor","Alert agent"]},
+{t:"9:11 PM",h:"You get the summary, the lender gets the intro",p:"He isn't pre-approved yet, so the system introduces him to your lender partner and sends you a short alert with everything you need for the first call.",wo:"Notes scattered across texts, and the lender introduction forgotten.",au:["Assigned to the right agent by area","Hot lead alert by text with an AI summary","Lender introduction sent automatically"],you:"Call him in the morning, already knowing his situation.",m:"alert",r:["Assigned","Warm · investor","Agent call 9:00 AM"]},
+{t:"Days 1 to 20",h:"He stays warm on autopilot",p:"He's about three months out, so he joins the investor nurture plan. Matching listings arrive on their own, and when he keeps returning to one property the system notices.",wo:"Follow-up depends on memory, and long-term leads quietly go cold.",au:["Investor drip: listings, rent comps and market notes","Listing alerts on his saved criteria","Repeat views trigger a personal check-in"],you:"Approve the message templates once. The plan runs itself.",m:"drip",r:["Nurturing","Hot · repeat views","Offer a showing"]},
+{t:"Day 21",h:"He books a showing by text",p:"After the check-in he asks to see the property. The AI offers open times straight from your calendar and confirms the one he picks.",wo:"Five messages back and forth just to agree a time.",au:["Live calendar slots offered by text","Showing booked and confirmed","Reminders the day before and an hour before"],you:"Show up prepared, with his notes already in the CRM.",m:"cal",r:["Showing booked","Hot","Showing Sat 11:00 AM"]},
+{t:"Day 30",h:"Offer accepted, contract signed online",p:"His offer is accepted. The contract goes out for e-signature, and every deadline in it lands on the calendar with reminders.",wo:"Dates copied by hand from a PDF, with the risk of a missed contingency.",au:["Contract sent for e-signature","Key dates pulled out of the contract","Deadline reminders for everyone involved"],you:"Negotiate the deal and advise your client.",m:"doc",r:["Under contract","Closing in 30 days","Inspection by Day 37"]},
+{t:"Days 31 to 60",h:"Everyone is kept informed to closing",p:"As each milestone is met, Daniel, the lender and the title company get an update automatically. Missing documents are chased before they become a problem.",wo:"Daily “any update?” calls and a spreadsheet only you understand.",au:["Milestone tracker from earnest money to keys","Automatic updates to client, lender and title","Alerts three days before any deadline"],you:"Solve the issues the tracker flags.",m:"miles",r:["Clear to close","On track","Closing Day 60"]},
+{t:"Day 65",h:"He's asked for a review at the right moment",p:"Five days after closing, while the experience is fresh, he gets a thank-you and a one-tap link to leave a review.",wo:"Reviews only when you remember to ask, weeks later.",au:["Closing day message and gift reminder","Review request timed after closing","Moved to your past client list"],you:"Send a personal thank-you.",m:"review",r:["Closed","Past client","Review requested"]},
+{t:"Day 425",h:"A year on, he sends you the next deal",p:"On his home anniversary he gets a value update for his property. He replies warmly, so the system asks if anyone he knows is thinking of moving. His colleague becomes a new lead, and the line starts again.",wo:"Past clients hear from you once a year, if at all.",au:["Home anniversary and a yearly value update","Referral ask timed after a positive reply","The referred lead starts again at step one"],you:"A catch-up call when the AI flags him as warm.",m:"ref",r:["Referral source","Past client · warm","New lead: Sarah K."]}];
+const win=(t,st,b)=>`<div class="mw"><div class="mb"><i></i><i></i><i></i><span>${t}</span><em>${st}</em></div><div class="mbody">${b}</div></div>`;
+const phone=(t,sub,b)=>`<div class="phone"><div class="pt">${t}<small>${sub}</small></div><div class="pb2">${b}</div></div>`;
+const bi=(x,tm)=>`<div class="bub in a">${x}${tm?`<small>${tm}</small>`:''}</div>`,bo=(x,tm)=>`<div class="bub out a">${x}${tm?`<small>${tm}</small>`:''}</div>`,typ='<div class="typ a"><i></i><i></i><i></i></div>';
+const M={
+crm:()=>win('crm / contacts / new','live','<div class="who a"><div class="av">DR</div><div><b>Daniel R.</b><small>created 9:02:04 PM</small></div></div><div class="row a"><span>Source</span><b>Website enquiry</b></div><div class="row a"><span>Listing</span><b>12 Pine Ave</b></div><div class="row a"><span>Phone</span><b>(555) 014-2290</b></div><div class="tags a"><span>buyer</span><span>web lead</span><span>after hours</span></div><div class="toast a">&#10003; duplicate check passed &middot; new contact</div>'),
+sms:()=>phone('Daniel R.','Text message',bi('Hi, is 12 Pine Ave still available?','9:02 PM')+bo("Hi Daniel, yes it is! It's a 3 bed with a separate basement unit. Are you looking for a home for yourself or an investment?",'9:02 PM')+bi('Probably an investment','9:05 PM')+typ+bo("Great fit then. I'll send you the rent figures. When are you hoping to buy?",'9:05 PM')),
+qual:()=>phone('Daniel R.','Text message',bi('In about 3 months. Budget around 450k')+bo('Perfect. Any areas besides the north side? And have you spoken to a lender yet?')+bi('North side only. Not pre-approved yet'))+'<div class="fields a" style="margin-top:14px"><div class="fld"><span>Timeline</span><b>3 months</b></div><div class="fld"><span>Budget</span><b>~$450k</b></div><div class="fld"><span>Area</span><b>North side</b></div><div class="fld hot"><span>Purpose</span><b>Investment</b></div><div class="fld"><span>Pre-approved</span><b>Not yet</b></div><div class="fld hot"><span>Score</span><b>Warm</b></div></div>',
+alert:()=>'<div class="nts"><div class="nt a"><div class="ic" style="background:var(--acc)">SMS</div><div><b>New lead: Daniel R.</b><small>now</small><p>Investor, ~$450k, 3 months, north side, not pre-approved. Asked about 12 Pine Ave. Suggested: call at 9:00 AM.</p></div></div><div class="nt a"><div class="ic" style="background:var(--gold)">@</div><div><b>Intro sent to your lender partner</b><small>now</small><p>Daniel R. is looking for pre-approval for an investment purchase around $450k.</p></div></div><div class="nt a"><div class="ic" style="background:var(--mint2)">CRM</div><div><b>Assigned to the north side team</b><small>now</small><p>Stage moved to Qualified. Investor nurture plan ready.</p></div></div></div>',
+drip:()=>win('nurture / investor plan','running','<div class="em a"><span class="d">Day 1</span><span>3 north side homes with rental income</span><span class="s">opened</span></div><div class="em a"><span class="d">Day 5</span><span>Rent comps for 3 bed homes nearby</span><span class="s">clicked</span></div><div class="em a"><span class="d">Day 9</span><span>Listing alert: 2 new matches</span><span class="s">opened</span></div><div class="em a"><span class="d">Day 14</span><span>Monthly market update</span><span class="s">opened</span></div><div class="em trg a"><span class="d">Day 19</span><span>Viewed 12 Pine Ave 3 times</span><span class="s">check-in sent</span></div><div class="toast gd a">trigger: repeat views &rarr; personal text from the AI</div>'),
+cal:()=>{const d=['Mon','Tue','Wed','Thu','Fri','Sat'],h=['9:00','10:00','11:00','12:00'],busy={'0-1':1,'1-0':1,'2-2':1,'3-1':1,'4-0':1,'4-3':1,'5-0':1};let c='<div class="hd"></div>'+d.map(x=>`<div class="hd">${x}</div>`).join('');h.forEach((t,r)=>{c+=`<div>${t}</div>`;d.forEach((x,k)=>{const id=k+'-'+r;c+=k===5&&r===2?'<div class="sl a" title="Showing booked">&#10003;</div>':busy[id]?'<div class="bz">busy</div>':(k===5&&r===1)||(k===3&&r===3)?'<div class="op a">open</div>':'<div class="fr"></div>'})});return phone('Daniel R.','Text message',bi('Could I see 12 Pine Ave this weekend?')+bo('Sure! I have Saturday 10:00 AM or 11:00 AM open. Which works?')+bi('11 works')+bo("Booked. You'll get a reminder the day before."))+win('calendar / this week','synced',`<div class="cal">${c}</div><div class="toast a">&#10003; Sat 11:00 AM showing &middot; reminders Fri 11:00 AM and Sat 10:00 AM</div>`).replace('class="mw"','class="mw" style="margin-top:14px"')},
+doc:()=>'<div class="doc a"><h5>Purchase agreement<small>12 Pine Ave &middot; sent for e-signature</small></h5><div class="lnx" style="width:96%"></div><div class="lnx" style="width:88%"></div><div class="lnx" style="width:92%"></div><div class="sig a"><span>Buyer</span><b>Daniel R.</b><em>signed</em></div><div class="sig a"><span>Seller</span><b>M. Ortega</b><em>signed</em></div></div>'+win('deadlines / from contract','4 added','<div class="row a"><span>Inspection</span><b>Day 37</b></div><div class="row a"><span>Appraisal</span><b>Day 45</b></div><div class="row a"><span>Loan approval</span><b>Day 50</b></div><div class="row a"><span>Closing</span><b>Day 60</b></div>').replace('class="mw"','class="mw" style="margin-top:14px"'),
+miles:()=>win('transaction / 12 Pine Ave','on track','<div class="ml a"><span class="c">&#10003;</span><span>Earnest money received</span><small>Day 32</small></div><div class="ml a"><span class="c">&#10003;</span><span>Inspection complete</span><small>Day 36</small></div><div class="ml a"><span class="c">&#10003;</span><span>Appraisal in at value</span><small>Day 44</small></div><div class="ml a"><span class="c">&#10003;</span><span>Loan approved</span><small>Day 49</small></div><div class="ml a"><span class="c p">&bull;</span><span>Final walkthrough</span><small>Day 59</small></div><div class="ml a"><span class="c n"></span><span>Closing</span><small>Day 60</small></div><div class="bar a"><i style="width:80%"></i></div><div class="toast a">update sent to Daniel, lender and title &middot; loan approved</div>'),
+review:()=>phone('Daniel R.','Text message',bo('Congratulations on 12 Pine Ave, Daniel! It was great working with you. If you have a minute, would you share a quick review?','Day 65 · 10:00 AM')+'<div class="mw a"><div class="mbody" style="text-align:center"><b style="font-size:14px">How was your experience?</b><div class="stars"><span>&#9733;</span><span>&#9733;</span><span>&#9733;</span><span>&#9733;</span><span>&#9733;</span></div><small style="font:11px IBM Plex Mono,monospace;color:#7d8781">one-tap review link</small></div></div>')+'<div class="toast a" style="margin-top:14px">moved to past clients &middot; anniversary set for Day 425</div>',
+ref:()=>phone('Daniel R.','Text message',bo('Happy one year at 12 Pine Ave, Daniel! Your yearly home value update is ready. Want me to send it over?','Day 425')+bi('Yes please! Also my colleague Sarah is looking to buy')+typ+bo("Thank you! I'd love to help her. I'll reach out today."))+'<div class="nt a" style="margin-top:14px"><div class="ic" style="background:var(--acc)">CRM</div><div><b>New lead: Sarah K.</b><small>now</small><p>Referred by Daniel R. Starting at step one: instant reply and qualification.</p></div></div><div class="loop a" style="margin-top:12px">&#8635; the line starts again</div>'};
+const stepsEl=document.getElementById('steps');
+stepsEl.insertAdjacentHTML('beforeend',J.map((j,i)=>`<article class="js" data-i="${i}"><span class="jdot">${i+1}</span><div class="jtxt"><div class="jt">${esc(j.t)}</div><h3>${esc(j.h)}</h3><p class="jp">${esc(j.p)}</p><div class="wo"><b>Without automation</b>${esc(j.wo)}</div><div class="au"><b>With automation</b><ul>${j.au.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div><p class="yo"><b>You:</b> ${esc(j.you)}</p></div><div class="jm">${M[j.m]()}</div></article>`).join(''));
+const jsEls=[...document.querySelectorAll('.js')];
+let jcur=-1;
+function setRec(i){if(i===jcur)return;jcur=i;const r=J[i].r,cnt=J.slice(0,i+1).reduce((n,s)=>n+s.au.length,0);
+ jsEls.forEach((e,k)=>{e.classList.toggle('on',k===i);e.classList.toggle('done',k<i)});
+ document.getElementById('recStage').textContent=r[0];document.getElementById('recScore').textContent=r[1];document.getElementById('recNext').textContent=r[2];
+ document.getElementById('recS2').textContent=`Step ${i+1}/${J.length} · ${r[0]}`;
+ document.getElementById('recBar').style.width=((i+1)/J.length*100)+'%';
+ const ce=document.getElementById('recCount');
+ if(anim){const o={v:+ce.textContent||0};G.to(o,{v:cnt,duration:.6,ease:'power1.out',onUpdate:()=>ce.textContent=Math.round(o.v)});G.fromTo('#rec dd',{backgroundColor:'rgba(61,220,151,.25)'},{backgroundColor:'rgba(61,220,151,0)',duration:.9})}else ce.textContent=cnt}
+setRec(0);
+if(anim&&window.ScrollTrigger){
+ G.fromTo('#jfill',{scaleY:0},{scaleY:1,ease:'none',scrollTrigger:{trigger:'#steps',start:'top 60%',end:'bottom 70%',scrub:.6}});
+ jsEls.forEach((el,i)=>{
+  ScrollTrigger.create({trigger:el,start:'top 60%',end:'bottom 60%',onToggle:s=>{if(s.isActive)setRec(i)}});
+  const t=G.timeline({scrollTrigger:{trigger:el,start:'top 75%',once:true}});
+  t.from(el.querySelectorAll('.jt,.jtxt h3,.jp,.wo,.au,.yo'),{y:26,opacity:0,duration:.55,stagger:.08,ease:'power3.out'})
+   .from(el.querySelectorAll('.au li'),{x:-12,opacity:0,duration:.35,stagger:.1},'-=.3')
+   .from(el.querySelector('.jm'),{y:40,opacity:0,scale:.96,duration:.7,ease:'power3.out'},.15);
+  let at=.6;
+  el.querySelectorAll('.jm .a').forEach(a=>{
+   t.from(a,{y:14,opacity:0,scale:.94,duration:.4,ease:'back.out(1.8)',transformOrigin:a.classList.contains('out')?'right bottom':'left bottom'},at);at+=.32;
+   if(a.classList.contains('typ')){t.to(a,{opacity:0,height:0,paddingTop:0,paddingBottom:0,marginTop:-8,duration:.25},at+.55);at+=.75}
+   const bar=a.querySelector&&a.querySelector('.bar i');if(a.classList.contains('bar'))t.from(a.querySelector('i'),{width:0,duration:.9,ease:'power2.out'},at-.2);
+  });
+ });
+ G.to('.typ i',{y:-4,duration:.35,repeat:-1,yoyo:true,stagger:.15,ease:'sine.inOut'});
+}else if('IntersectionObserver' in window){const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)setRec(+e.target.dataset.i)}),{rootMargin:'-45% 0px -45% 0px'});jsEls.forEach(e=>io.observe(e))}
 if(document.fonts)document.fonts.ready.then(()=>place(true));
 
 if(anim){
@@ -366,8 +561,7 @@ if(anim){
  if(window.ScrollTrigger){
   const up=(sel,o={})=>G.utils.toArray(sel).forEach(el=>G.from(el,Object.assign({y:28,opacity:0,duration:.7,ease:'power2.out',scrollTrigger:{trigger:el,start:'top 88%',once:true}},o)));
   up('.rv');
-  G.set('.tr',{x:-20,opacity:0});G.set('.rc,.ph,.rh',{y:30,opacity:0});
-  ScrollTrigger.batch('.tr',{start:'top 92%',once:true,onEnter:b=>G.to(b,{x:0,opacity:1,duration:.5,stagger:.06})});
+  G.set('.rc,.ph,.rh',{y:30,opacity:0});
   ScrollTrigger.batch('.rc,.ph,.rh',{start:'top 92%',once:true,onEnter:b=>G.to(b,{y:0,opacity:1,duration:.6,stagger:.1,ease:'power2.out'})});
  }
 }
