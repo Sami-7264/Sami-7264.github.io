@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0b2f20">
+<title>Real Estate Automation | Sami Ullah Butt</title>
+<meta name="description" content="An end-to-end automation workflow for real estate agents: lead capture, instant response, AI qualification, nurture, booking, contract to close, reviews and referrals.">
+<meta property="og:title" content="End-to-end real estate automation">
+<meta property="og:description" content="Fourteen automated stops from first enquiry to keys, reviews and referrals. Built by Sami Ullah Butt.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://sami-7264.github.io/real-estate-automation/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Caveat+Brush&family=IBM+Plex+Mono:wght@400;500&family=Inter+Tight:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+/* VOICE: client-facing system explainer in the same voice as Sami's portfolio
+   IDEA: a transit map of one deal, riding a single line from lead to keys
+   PICTURE: the route map in the green hero, a house token travelling stop to stop (GSAP)
+   COLOUR and TYPE: portfolio palette (forest green, mint, near-black, paper); Inter Tight, Anton, Caveat Brush, IBM Plex Mono
+   LAYOUT: nav, hero with route, paper detail panel, dark sections, green call to action */
+:root{color-scheme:dark;--g:#0b2f20;--g2:#0f3d2a;--g3:#174f35;--mint:#cfeee0;--mint2:#9fd8bc;--ink:#0d0f0e;--paper:#f4f6f3;--line:#d9ded8;--acc:#3ddc97;--gold:#f3c66b;--dk:#141917;--dk2:#2e3833}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{margin:0;background:var(--ink);color:#fff;font:16px/1.55 "Inter Tight",system-ui,sans-serif;overflow-x:clip}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:2px solid var(--acc);outline-offset:3px}
+.anton{font-family:Anton,Impact,sans-serif;font-weight:400;text-transform:uppercase;letter-spacing:.01em}
+.mono{font-family:"IBM Plex Mono",ui-monospace,monospace}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding:clamp(40px,6vw,88px) max(5vw,16px)}
+h1,h2,h3{margin:0}
+h2.anton{font-size:clamp(34px,4.4vw,56px);line-height:1}
+.lead{color:rgba(255,255,255,.75);max-width:62ch;margin:14px 0 30px;font-size:17px}
+
+.nav{position:fixed;inset:0 0 auto;z-index:50;display:flex;justify-content:space-between;align-items:center;padding:12px max(2vw,14px);background:linear-gradient(var(--g),rgba(11,47,32,0))}
+.nb{background:#fff;color:var(--ink);font-weight:650;font-size:15px;padding:7px 15px;box-shadow:0 2px 0 rgba(0,0,0,.25);transition:transform .2s;display:inline-block}
+.nb:hover{transform:rotate(-2deg)}
+.nb.dk{background:var(--g2);color:#fff}
+
+.hero{position:relative;background:linear-gradient(180deg,#0b2f20 0%,#123f2b 55%,#174f35 100%);padding-top:96px;overflow:hidden}
+.hero::before{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(207,238,224,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(207,238,224,.06) 1px,transparent 1px);background-size:30px 30px;pointer-events:none}
+.hero .wrap{position:relative}
+.top{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:24px 56px;align-items:end;margin-bottom:46px}
+.pill{display:flex;align-items:center;gap:8px;font-weight:700;font-size:12px;letter-spacing:.08em;text-transform:uppercase;margin-bottom:16px}
+.pill i{width:9px;height:9px;border-radius:50%;background:var(--acc);box-shadow:0 0 0 3px rgba(61,220,151,.25)}
+.hero h1{font-size:clamp(36px,5vw,64px);font-weight:900;line-height:1;letter-spacing:-.03em}
+.hero h1 .ln{display:block;overflow:hidden;padding-bottom:.06em}
+.hero h1 .ln span{display:inline-block}
+.hero h1 em{font-style:normal;color:var(--mint2)}
+.script{font-family:"Caveat Brush",cursive;font-size:clamp(28px,3vw,42px);color:var(--mint);transform:rotate(-6deg);display:inline-block;margin:6px 0 0 4px}
+.hero p.sub{margin:0;color:rgba(255,255,255,.84);font-weight:500;max-width:52ch}
+.ctl{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}
+.b{display:inline-flex;align-items:center;gap:10px;min-height:44px;padding:0 17px;font-weight:650;font-size:15px;border:1.5px solid currentColor;background:none}
+.b.w{background:#fff;color:var(--ink);border-color:#fff}
+.b.on{background:var(--acc);border-color:var(--acc);color:var(--ink)}
+.b.ok{color:#fff;border-color:rgba(255,255,255,.6)}
+.b:hover{transform:translateY(-1px)}
+
+.map{position:relative;background:rgba(13,15,14,.35);border:1px solid rgba(207,238,224,.18);border-radius:14px;padding:20px 18px 18px}
+.route{position:relative;display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
+.zone{position:relative;padding:4px 8px 10px;border-left:1px dashed rgba(207,238,224,.25)}
+.zone:first-child{border-left:0}
+.zone h3{font:400 20px/1 Anton,Impact,sans-serif;text-transform:uppercase;color:#fff;margin:0 0 4px 6px}
+.zone .zs{font-size:13px;color:var(--mint2);margin:0 0 30px 6px}
+.stops{position:relative;display:flex;justify-content:space-around;gap:4px}
+.rail{position:absolute;left:-8px;right:-8px;top:13px;height:6px;background:var(--mint);border-radius:3px;transform-origin:left center}
+.zone:first-child .rail{left:10px}
+.zone:last-child .rail{right:10px}
+.st{position:relative;display:flex;flex-direction:column;align-items:center;gap:8px;background:none;border:0;padding:0 2px 4px;min-width:44px;flex:1 1 0;z-index:1}
+.dot{position:relative;width:32px;height:32px;border-radius:50%;background:var(--g);border:5px solid var(--mint);display:grid;place-items:center;font:700 12px "IBM Plex Mono",monospace;color:#fff}
+.ring{position:absolute;inset:-9px;border-radius:50%;border:2px solid var(--acc);opacity:0}
+.st b{font-size:13.5px;font-weight:650;line-height:1.2;text-align:center}
+.st.on .dot{background:var(--acc);color:var(--ink);border-color:#fff}
+.st.on b{color:var(--acc)}
+.st i{position:absolute;top:-5px;right:calc(50% - 25px);width:12px;height:12px;border-radius:50%;background:var(--gold);border:2px solid var(--g)}
+.always{margin-top:14px;padding:12px 16px;border:1px dashed rgba(207,238,224,.35);border-radius:10px;display:flex;flex-wrap:wrap;align-items:center;gap:8px 24px}
+.always h3{font:400 18px Anton,Impact,sans-serif;text-transform:uppercase}
+.always .st{flex:none;flex-direction:row;padding:0}
+.always .dot{width:28px;height:28px;border-width:4px}
+.legend{display:flex;flex-wrap:wrap;gap:6px 22px;margin-top:14px;font-size:13px;color:var(--mint2)}
+.legend span{display:inline-flex;align-items:center;gap:8px}
+.legend i{width:12px;height:12px;border-radius:50%;background:var(--gold);display:inline-block}
+.tok{position:absolute;left:0;top:0;width:0;height:0;pointer-events:none;z-index:3}
+.tok svg{position:absolute;width:30px;height:30px;left:-15px;top:-44px;filter:drop-shadow(0 3px 3px rgba(0,0,0,.45))}
+
+.paper{background:var(--paper);color:var(--ink)}
+.det{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:28px 56px}
+.kick{font:500 13px "IBM Plex Mono",monospace;color:#56615b;margin:0 0 10px}
+.det h2{font-size:clamp(28px,3.2vw,40px);font-weight:800;letter-spacing:-.025em;line-height:1.05;margin-bottom:12px;text-wrap:balance}
+.det h2 span{color:var(--g3)}
+.tag{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:700;background:var(--g);color:var(--mint);padding:4px 12px;margin:0 0 14px}
+.tag i{width:9px;height:9px;border-radius:50%;background:var(--gold)}
+.trig{margin:0 0 18px;padding:12px 16px;background:#fff;border:1px solid var(--line);border-left:4px solid var(--g3)}
+.det h4{font:700 12px Inter Tight,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#56615b;margin:20px 0 8px}
+ul.ck{list-style:none;margin:0;padding:0}
+ul.ck li{position:relative;padding:8px 0 8px 30px;border-bottom:1px solid var(--line)}
+ul.ck li::before{content:"";position:absolute;left:3px;top:15px;width:12px;height:7px;border-left:2.5px solid var(--g3);border-bottom:2.5px solid var(--g3);transform:rotate(-45deg)}
+ul.you li::before{border:0;width:10px;height:10px;border-radius:50%;background:var(--acc);transform:none;top:16px;box-shadow:0 0 0 3px rgba(61,220,151,.25)}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chips span{font:500 13px "IBM Plex Mono",monospace;padding:5px 10px;background:#fff;border:1px solid var(--line)}
+.term{background:#1a201d;color:var(--mint);border-radius:8px;padding:14px 16px;font:13px/1.75 "IBM Plex Mono",monospace;border:1px solid var(--dk2)}
+.term small{display:block;color:#7d8781;margin-bottom:6px;font-size:11px;letter-spacing:.08em}
+.term div{white-space:pre-wrap;overflow-wrap:anywhere}
+.term div::before{content:"\2713  ";color:var(--acc)}
+.pn{display:flex;gap:10px;margin-top:20px;flex-wrap:wrap}
+.pn button{min-height:44px;padding:0 16px;border:1.5px solid var(--ink);background:none;color:var(--ink);font-weight:650}
+.pn button:hover{background:var(--ink);color:#fff}
+
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:28px 64px;align-items:start}
+.tl{display:grid;grid-template-columns:max-content minmax(0,1fr);column-gap:24px}
+.tl .t{font:400 20px/1.2 Anton,Impact,sans-serif;color:var(--acc);white-space:nowrap;padding:14px 0;border-top:1px solid var(--dk2)}
+.tl .d{padding:14px 0;border-top:1px solid var(--dk2)}
+.tl .d b{display:block;font-size:17px}
+.tl .d span{color:rgba(255,255,255,.68);font-size:15px}
+.note{font:500 13px "IBM Plex Mono",monospace;color:#7d8781}
+
+.arch{display:grid;grid-template-columns:minmax(0,1fr) 40px minmax(0,1.1fr) 40px minmax(0,1fr);align-items:stretch}
+.col{background:var(--dk);border:1px solid var(--dk2);border-radius:12px;padding:18px}
+.col h3{font:400 22px Anton,Impact,sans-serif;text-transform:uppercase;margin-bottom:10px}
+.col.hub{background:linear-gradient(180deg,var(--g2),var(--g3));border-color:var(--g3)}
+.col ul{list-style:none;margin:0;padding:0;font-size:15px}
+.col li{padding:7px 0;border-bottom:1px solid var(--dk2)}
+.col.hub li{border-color:rgba(207,238,224,.18)}
+.col li:last-child{border-bottom:0}
+.flow{position:relative;align-self:center;height:6px;margin:0 6px;background:var(--dk2);border-radius:3px;overflow:hidden}
+.flow i{position:absolute;top:0;left:-30%;width:30%;height:100%;background:var(--acc);border-radius:3px}
+.fine{font-size:14px;color:#7d8781;margin-top:14px}
+
+.paper .lead{color:#56615b}
+.phase{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.ph{background:var(--dk);border:1px solid var(--dk2);border-radius:12px;padding:18px}
+.ph b{font:400 15px Anton,Impact,sans-serif;color:var(--acc);text-transform:uppercase;letter-spacing:.04em}
+.ph h3{font-size:19px;font-weight:800;margin:6px 0 8px;letter-spacing:-.01em}
+.ph p{margin:0;color:rgba(255,255,255,.7);font-size:15px}
+
+.cta{background:linear-gradient(180deg,#0b2f20 0%,#14452f 45%,#3f8a66 100%)}
+.cta .two{align-items:center}
+.cta p{color:rgba(255,255,255,.86);margin:14px 0 0;max-width:56ch}
+.cta .btns{display:flex;flex-wrap:wrap;gap:10px;justify-content:flex-end}
+footer{padding:18px max(5vw,16px);font-size:14px;color:#7d8781;display:flex;flex-wrap:wrap;gap:6px 24px;justify-content:space-between;border-top:1px solid var(--dk2)}
+
+.sticky{position:sticky;top:90px}
+@media(max-width:960px){.sticky{position:static}.top,.det,.two{grid-template-columns:minmax(0,1fr)}.arch{grid-template-columns:minmax(0,1fr)}.flow{height:28px;width:6px;margin:6px auto}.flow i{left:0;top:-30%;width:100%;height:30%}.phase{grid-template-columns:repeat(2,minmax(0,1fr))}.cta .btns{justify-content:flex-start}}
+@media(max-width:720px){
+.route{grid-template-columns:minmax(0,1fr)}
+.zone{border-left:0;border-top:1px dashed rgba(207,238,224,.25);padding:14px 0 6px}
+.zone:first-child{border-top:0;padding-top:0}
+.stops{flex-direction:column;gap:2px;padding-left:4px}
+.rail,.zone:first-child .rail,.zone:last-child .rail{left:17px;right:auto;top:-6px;bottom:-6px;width:6px;height:auto;transform-origin:center top}
+.st{flex-direction:row;gap:14px;min-height:44px;padding:4px 0}
+.st b{text-align:left;font-size:15px}
+.st i{top:2px;right:auto;left:24px}
+.tok svg{left:16px;top:-15px;width:24px;height:24px}
+.tok{display:none}
+.phase{grid-template-columns:minmax(0,1fr)}
+.nav .nb{font-size:14px;padding:6px 12px}
+}
+</style>
+</head>
+<body>
+<nav class="nav"><a class="nb" href="/" style="transform:rotate(-2deg)">&larr; portfolio</a><a class="nb dk" href="https://www.upwork.com/services/consultation/development-it-sami-1963102410247175755">book a call</a></nav>
+
+<header class="band hero">
+ <div class="wrap">
+  <div class="top">
+   <div>
+    <div class="pill hl"><i></i>Real estate automation</div>
+    <h1><span class="ln"><span>One automated line</span></span><span class="ln"><span>from first enquiry to</span></span><span class="ln"><span><em>keys and referrals</em></span></span></h1>
+    <span class="script">end to end, built for agents</span>
+   </div>
+   <div>
+    <p class="sub hl">Every lead is captured, answered in under a minute, qualified, nurtured, booked, carried from contract to close, and turned into reviews and referrals. You step in only where a person matters.</p>
+    <div class="ctl hl"><button class="b w" id="play" aria-pressed="false">&#9654; Play a lead's journey</button><button class="b ok" id="reset">Back to start</button></div>
+   </div>
+  </div>
+  <div class="map" id="map">
+   <div class="route" id="route"></div>
+   <div class="always" id="always"><h3>Always on</h3></div>
+   <div class="legend"><span><i></i>Already delivered for a real estate client</span><span>Select any stop to see how it works</span></div>
+  </div>
+ </div>
+</header>
+
+<section class="band paper" id="detail" aria-live="polite"><div class="wrap det" id="det"></div></section>
+
+<section class="band">
+ <div class="wrap two">
+  <div class="rv sticky">
+   <h2 class="anton">One lead's path, start to keys</h2>
+   <p class="lead">What a buyer lead experiences when the whole line is running. The agent's time goes into conversations, showings and negotiation.</p>
+   <p class="note">Sample journey for illustration</p>
+  </div>
+  <div class="tl" id="tl"></div>
+ </div>
+</section>
+
+<section class="band" style="padding-top:0">
+ <div class="wrap">
+  <h2 class="anton rv">How the pieces connect</h2>
+  <p class="lead rv">Your CRM stays the single source of truth. An AI layer and custom integrations sit around it, so nothing depends on copy and paste.</p>
+  <div class="arch">
+   <div class="col rc"><h3>Lead sources</h3><ul><li>Website and IDX search</li><li>Zillow, Realtor.com and other portals</li><li>Facebook and Instagram lead ads</li><li>CMA and home value forms</li><li>Website chatbot</li><li>Calls, missed calls and texts</li><li>Open house sign-in</li></ul></div>
+   <div class="flow"><i></i></div>
+   <div class="col hub rc"><h3>CRM hub + AI layer</h3><ul><li>CRM such as Lofty or Follow Up Boss</li><li>AI agents on OpenAI or Claude for replies, qualification and writing</li><li>AI voice agent for calls (Vapi + Twilio)</li><li>Custom webhooks and API integrations</li><li>Rules for routing, tags, stages and alerts</li></ul></div>
+   <div class="flow"><i></i></div>
+   <div class="col rc"><h3>Actions out</h3><ul><li>SMS, email and AI calls</li><li>Calendar bookings and reminders</li><li>E-signature (DocuSign, dotloop)</li><li>Transaction milestone updates</li><li>Social content and listing marketing</li><li>Review and referral requests</li><li>Weekly performance dashboard</li></ul></div>
+  </div>
+  <p class="fine">Tool names are examples. The workflow is built on the CRM and tools you already use.</p>
+ </div>
+</section>
+
+<section class="band paper">
+ <div class="wrap two">
+  <div class="rv">
+   <h2 class="anton">Where you stay in charge</h2>
+   <p class="lead">Automation handles speed and follow-up. Judgment, relationships and negotiation stay with you.</p>
+  </div>
+  <ul class="ck you" id="human"></ul>
+ </div>
+</section>
+
+<section class="band">
+ <div class="wrap">
+  <h2 class="anton rv">Rolled out in four phases</h2>
+  <p class="lead rv">Each phase works on its own, so results start with the first one.</p>
+  <div class="phase" id="phase"></div>
+ </div>
+</section>
+
+<section class="band cta">
+ <div class="wrap two">
+  <div class="rv">
+   <h2 class="anton">Want this line running on your tools?</h2>
+   <p>I'm Sami Ullah Butt, a Full Stack and AI Engineer building AI agents and automations. Parts of this workflow are already live for a US agent at eXp Realty.</p>
+  </div>
+  <div class="btns rv"><a class="b w" href="https://www.upwork.com/services/consultation/development-it-sami-1963102410247175755">Book a call on Upwork</a><a class="b ok" href="/#real-estate-workflow-automation">See the delivered project</a></div>
+ </div>
+</section>
+<footer><span>Sami Ullah Butt &middot; Full Stack + AI Engineer</span><span>samibutt8011@gmail.com</span><a href="/">sami-7264.github.io</a></footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script>
+{
+const Z=[["Attract","Capture and respond"],["Convert","Qualify, nurture, book"],["Transact","List, offer, close"],["Retain","Reviews and referrals"]];
+const S=[
+{z:0,n:"Capture",h:"Every lead lands in one place",tr:"A form, ad, portal enquiry, chat message or missed call",built:1,
+ a:["Leads from the website, portals, Facebook lead ads, CMA forms and open house sign-ins flow into the CRM","A website chatbot answers listing questions and collects contact details","Missed calls get an instant text back","Duplicates are merged and every lead is tagged with its source"],
+ y:["Nothing. This runs on its own"],t:["Lofty / Follow Up Boss","Typeform","Chatbase","Facebook Lead Ads","Twilio"],
+ l:["9:02 PM  new lead · CMA request (Typeform)","contact created in CRM · source: website","duplicate check: no match"]},
+{z:0,n:"Respond",h:"A reply in under a minute, day or night",tr:"A new contact is created",
+ a:["A personal text and email go out within 60 seconds","An AI voice agent can call back and hold the first conversation","Replies continue in the same thread at any hour","Quiet hours respected for calls and texts"],
+ y:["Take over any conversation in one tap"],t:["Twilio SMS","Vapi voice AI","OpenAI / Claude","Gmail / Outlook"],
+ l:["9:02 PM  SMS sent · 41s after form","email sent · CMA follow-up","lead replied · thread continues with AI"]},
+{z:1,n:"Qualify",h:"Know who is ready and what they need",tr:"The lead replies or answers the chatbot",built:1,
+ a:["AI asks the right questions: buying or selling, timeline, budget, area, financing","Buyers branch into primary residence or investment","Sellers are asked about motivation, timing and the property","A lead score and stage are written back to the CRM"],
+ y:["Review the summary on hot leads"],t:["ChatGPT","Claude Projects","Lofty CRM"],
+ l:["buyer · 3 months · ~$450k · north side","branch: investment property","pre-approval: not yet · score: warm"]},
+{z:1,n:"Route",h:"Hot leads reach the right person fast",tr:"Lead score or stage changes",
+ a:["Leads assigned by type, area or round robin across the team","Hot lead alert by SMS with a short AI summary","Tags and smart lists updated automatically","Buyers without pre-approval get a lender introduction"],
+ y:["Call hot leads while they're engaged"],t:["CRM rules","Twilio","Webhooks"],
+ l:["assigned: listing team · north side","agent alerted by SMS with summary","lender intro sent · pre-approval"]},
+{z:1,n:"Nurture",h:"Long-term leads stay warm without manual follow-up",tr:"Lead isn't ready to act yet",built:1,
+ a:["Drip sequences per segment: first-time buyer, investor, seller, relocating","Listing alerts that match each lead's criteria","Monthly local market update","Behaviour triggers: a lead revisiting listings gets a timely personal check-in"],
+ y:["Approve the message templates once"],t:["Lofty smart plans","OpenAI / Claude","Email + SMS"],
+ l:["drip: investor plan · step 3 of 12","listing alert: 2 new matches","re-engaged: viewed listing 3 times"]},
+{z:1,n:"Book",h:"Appointments set themselves",tr:"Lead asks to talk, tour or list",
+ a:["AI offers open times from your calendar by text","Consultations, showings and listing appointments booked","Reminders sent the day before and an hour before","Reschedules handled by reply"],
+ y:["Show up prepared, with the lead summary"],t:["Google Calendar","Calendly","Twilio"],
+ l:["showing booked · Sat 11:00 AM","reminders scheduled · 24h + 1h","calendar updated · agent notified"]},
+{z:2,n:"List",h:"Listings launch on schedule",tr:"A seller signs the listing agreement",
+ a:["CMA prep pack assembled for the pricing conversation","AI drafts the listing description and feature sheet","Photos, staging and sign install scheduled as tasks","Just Listed email and social posts generated"],
+ y:["Agree price with the seller and approve the copy"],t:["MLS","OpenAI / Claude","Google Drive","Email marketing"],
+ l:["listing description drafted · 2 versions","photographer booked · Tue 9:00 AM","Just Listed email queued"]},
+{z:2,n:"Show",h:"Showings and feedback, handled",tr:"A showing is requested on a listing",
+ a:["Showing requests confirmed with the seller","Feedback requested from the buyer agent after each showing","Weekly seller report: showings, feedback and online interest"],
+ y:["Talk strategy with the seller when feedback points to price"],t:["ShowingTime","Email + SMS","OpenAI"],
+ l:["showing confirmed · seller notified","feedback received · 4 of 5","weekly seller report sent"]},
+{z:2,n:"Offer",h:"From offers to a signed contract",tr:"An offer arrives or your buyer is ready to write",
+ a:["Offers summarised side by side: price, financing, contingencies, closing date","Contract sent for e-signature","Key dates pulled from the contract into a deadline calendar"],
+ y:["Negotiate and advise your client"],t:["DocuSign / dotloop","OpenAI / Claude","Google Calendar"],
+ l:["3 offers compared · summary sent","contract out for signature","9 deadlines added to calendar"]},
+{z:2,n:"Close",h:"Contract to keys, on track",tr:"The contract is fully signed",
+ a:["Milestones tracked: earnest money, inspection, appraisal, loan approval, final walkthrough","Client, lender and title get updates as each milestone is met","Missing documents chased automatically","Deadline alerts three days ahead"],
+ y:["Solve the issues the tracker flags"],t:["Transaction tracker","Email + SMS","Google Drive"],
+ l:["inspection complete · client updated","appraisal due in 3 days · alert","clear to close · all parties notified"]},
+{z:3,n:"Reviews",h:"Every closing turns into a review",tr:"The deal closes",
+ a:["Closing day message and closing gift reminder","Review request on Google or Zillow a few days later","Client moved to the past client list"],
+ y:["A personal thank you"],t:["Google Business","Zillow","Email + SMS"],
+ l:["closing message sent","review request · 5 days after close","moved to past clients"]},
+{z:3,n:"Referrals",h:"Past clients send the next deal",tr:"Client is in the past client list",
+ a:["Home anniversary messages","A yearly home value update","Birthday and holiday touches","A referral ask timed after a positive reply"],
+ y:["Catch-up calls the AI flags as warm"],t:["CRM","OpenAI / Claude","Email + SMS"],
+ l:["home anniversary · 1 year","value update sent","positive reply · referral ask queued"]},
+{z:9,n:"Content",h:"A steady social presence",tr:"Every week",built:1,
+ a:["Weekly topics from the local market and common client questions","Scripts written for the agent to record (no AI avatar video)","Captions and a posting schedule"],
+ y:["Record the videos"],t:["ChatGPT","Claude Projects","Instagram / Facebook / YouTube"],
+ l:["5 topics planned · this week","scripts ready to record","captions + schedule drafted"]},
+{z:9,n:"Reports",h:"See what is working",tr:"Every Monday",
+ a:["Leads by source, response time, appointments, pipeline and closings","Stale leads and stuck deals flagged","Weekly summary by email"],
+ y:["A ten-minute weekly review"],t:["CRM data","Dashboard","Email"],
+ l:["weekly report generated","2 stale leads flagged","summary emailed to the team"]}];
+const TL=[["Day 0, 9:02 PM","Requests a home value report","A CMA form on the website. Lead created and tagged in the CRM."],["9:03 PM","Gets a personal text and email","Sent 41 seconds after the form, at night, with no one at a desk."],["9:10 PM","Answers a few questions by text","AI learns they're buying an investment property in about 3 months, around $450k."],["9:11 PM","Agent gets a short summary","Lead routed to the right agent; lender introduction sent for pre-approval."],["Days 1 to 20","Receives matching listings","Investor drip and listing alerts keep them engaged."],["Day 21","Books a showing by text","Picks a Saturday slot from the agent's live calendar; reminders follow."],["Day 30","Offer accepted","Contract signed electronically; nine deadlines land on the calendar."],["Days 31 to 60","Kept informed to closing","Inspection, appraisal and loan milestones trigger updates to client, lender and title."],["Day 65","Leaves a review","Asked five days after closing, while the experience is fresh."],["Day 425","Gets a home anniversary note","With a value update. A referral ask follows a warm reply."]];
+const H=["Pricing conversations and listing presentations","Showings and buyer consultations","Negotiation and advice on offers","Solving issues flagged during the transaction","Approving templates and AI-written copy before it goes live","Recording your own video content","Taking over any AI conversation at any time"];
+const PH=[["Phase 1","Capture and respond","Lead capture, instant replies and AI qualification. Every lead answered in under a minute."],["Phase 2","Convert","Routing, nurture sequences and self-booking appointments."],["Phase 3","Transact","Listing launch, showings, offers and the contract-to-close tracker."],["Phase 4","Retain and grow","Reviews, referrals, the content engine and weekly reporting."]];
+
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const G=window.gsap,reduce=matchMedia('(prefers-reduced-motion: reduce)').matches,anim=G&&!reduce;
+if(G&&window.ScrollTrigger)G.registerPlugin(ScrollTrigger);
+const stBtn=(s,i)=>`<button class="st" data-i="${i}" aria-label="${esc(s.n)}: ${esc(s.h)}"><span class="dot"><span class="ring"></span>${i+1}</span><b>${esc(s.n)}</b>${s.built?'<i title="Delivered for a client"></i>':''}</button>`;
+const route=document.getElementById('route'),always=document.getElementById('always'),map=document.getElementById('map'),det=document.getElementById('det');
+route.innerHTML=Z.map((z,k)=>`<div class="zone"><h3>${esc(z[0])}</h3><p class="zs">${esc(z[1])}</p><div class="stops"><span class="rail"></span>${S.map((s,i)=>s.z===k?stBtn(s,i):'').join('')}</div></div>`).join('');
+map.insertAdjacentHTML('beforeend','<div class="tok" id="tok"><svg viewBox="0 0 30 30" aria-hidden="true"><path d="M15 3 L27 13 L24 13 L24 26 L6 26 L6 13 L3 13 Z" fill="#3ddc97" stroke="#0d0f0e" stroke-width="2" stroke-linejoin="round"/><rect x="12.5" y="18" width="5" height="8" fill="#0d0f0e"/></svg></div>');
+always.insertAdjacentHTML('beforeend',S.map((s,i)=>s.z===9?stBtn(s,i):'').join(''));
+document.getElementById('tl').innerHTML=TL.map(x=>`<div class="t tr">${esc(x[0])}</div><div class="d tr"><b>${esc(x[1])}</b><span>${esc(x[2])}</span></div>`).join('');
+document.getElementById('human').innerHTML=H.map(x=>`<li class="rh">${esc(x)}</li>`).join('');
+document.getElementById('phase').innerHTML=PH.map(p=>`<div class="ph"><b>${esc(p[0])}</b><h3>${esc(p[1])}</h3><p>${esc(p[2])}</p></div>`).join('');
+
+const btns=[...document.querySelectorAll('.st')],tok=document.getElementById('tok');
+let cur=0,timer=null,pulse=null;
+function tokPos(){const b=btns.find(x=>+x.dataset.i===cur);const d=b.querySelector('.dot').getBoundingClientRect(),r=map.getBoundingClientRect();return{x:d.left+d.width/2-r.left,y:d.top+d.height/2-r.top}}
+function place(instant){const p=tokPos();if(anim&&!instant){G.to(tok,{x:p.x,y:p.y,duration:.75,ease:'power3.inOut'});G.fromTo(tok.firstChild,{y:0},{y:-10,duration:.35,yoyo:true,repeat:1,ease:'power1.out'})}else{if(G)G.set(tok,{x:p.x,y:p.y});else tok.style.transform=`translate(${p.x}px,${p.y}px)`}}
+function show(i,scroll,instant){cur=i;const s=S[i];
+ btns.forEach(b=>{const on=+b.dataset.i===i;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on)});
+ const zn=s.z===9?'Always on':Z[s.z][0];
+ det.innerHTML=`<div><p class="kick dx">Stop ${String(i+1).padStart(2,'0')} of ${S.length} &middot; ${esc(zn)}</p><h2 class="dx">${esc(s.n)}: <span>${esc(s.h)}</span></h2>${s.built?'<div class="dx"><span class="tag"><i></i>Delivered for a real estate client</span></div>':''}<p class="trig dx"><b>Starts when:</b> ${esc(s.tr)}</p><h4 class="dx">What runs automatically</h4><ul class="ck">${s.a.map(x=>`<li class="dx">${esc(x)}</li>`).join('')}</ul><div class="pn dx"><button id="pv">&larr; ${esc(S[(i+S.length-1)%S.length].n)}</button><button id="nx">${esc(S[(i+1)%S.length].n)} &rarr;</button></div></div><div><h4 class="dx" style="margin-top:0">Where you step in</h4><ul class="ck you">${s.y.map(x=>`<li class="dx">${esc(x)}</li>`).join('')}</ul><h4 class="dx">Tools (examples)</h4><div class="chips dx">${s.t.map(x=>`<span>${esc(x)}</span>`).join('')}</div><h4 class="dx">Activity log</h4><div class="term dx"><small>SAMPLE ACTIVITY</small>${s.l.map(x=>`<div class="lg">${esc(x)}</div>`).join('')}</div></div>`;
+ document.getElementById('pv').onclick=()=>{stop();show((i+S.length-1)%S.length)};
+ document.getElementById('nx').onclick=()=>{stop();show((i+1)%S.length)};
+ tok.style.opacity=s.z===9?0:1;
+ place(instant);
+ if(anim){
+  G.from('#det .dx',{y:18,opacity:0,duration:.45,stagger:.035,ease:'power2.out'});
+  G.from('#det .lg',{opacity:0,x:-8,duration:.3,stagger:.25,delay:.35});
+  if(pulse)pulse.kill();
+  const ring=btns.find(b=>+b.dataset.i===i).querySelector('.ring');
+  pulse=G.fromTo(ring,{scale:.7,opacity:.9},{scale:1.5,opacity:0,duration:1.2,repeat:-1,ease:'power1.out'});
+ }
+ if(scroll)document.getElementById('detail').scrollIntoView({behavior:reduce?'auto':'smooth'});
+}
+const play=document.getElementById('play');
+function stop(){clearInterval(timer);timer=null;play.classList.remove('on');play.classList.add('w');play.setAttribute('aria-pressed','false');play.innerHTML="&#9654; Play a lead's journey"}
+play.onclick=()=>{if(timer){stop();return}play.classList.add('on');play.classList.remove('w');play.setAttribute('aria-pressed','true');play.textContent='Pause';show(cur>=11?0:cur+1);timer=setInterval(()=>{if(cur>=11){stop();return}show(cur+1)},2600)};
+document.getElementById('reset').onclick=()=>{stop();show(0)};
+btns.forEach(b=>b.addEventListener('click',()=>{stop();show(+b.dataset.i,innerWidth<960)}));
+const ro=new ResizeObserver(()=>place(true));ro.observe(map);
+
+show(0,false,true);
+if(document.fonts)document.fonts.ready.then(()=>place(true));
+
+if(anim){
+ const vert=innerWidth<=720;
+ const tl=G.timeline({defaults:{ease:'power3.out'}});
+ tl.from('.hero h1 .ln span',{yPercent:110,duration:.8,stagger:.1})
+   .from('.hero .hl',{y:20,opacity:0,duration:.6,stagger:.08},'-=.5')
+   .from('.script',{scale:.6,rotate:-20,opacity:0,duration:.6,ease:'back.out(2)'},'-=.4')
+   .from('.map',{y:30,opacity:0,duration:.6},'-=.5')
+   .from('.zone h3,.zone .zs',{opacity:0,y:10,duration:.4,stagger:.05},'-=.2')
+   .from('.rail',{scaleX:vert?1:0,scaleY:vert?0:1,duration:.5,stagger:.18,ease:'power2.inOut'},'-=.3')
+   .from('.route .dot,.always .dot',{scale:0,duration:.4,stagger:.05,ease:'back.out(2.5)'},'-=.7')
+   .from('.st b,.st i,.always h3,.legend',{opacity:0,duration:.4,stagger:.02},'-=.4')
+   .from(tok,{opacity:0,duration:.4},'-=.1')
+   .from(tok.firstChild,{y:-60,duration:.6,ease:'bounce.out'},'<');
+ tl.eventCallback('onComplete',()=>place(true));
+ G.to('.flow i',{left:'100%',top:innerWidth<=960?'100%':0,duration:1.4,repeat:-1,ease:'power1.inOut',stagger:.7});
+ if(window.ScrollTrigger){
+  const up=(sel,o={})=>G.utils.toArray(sel).forEach(el=>G.from(el,Object.assign({y:28,opacity:0,duration:.7,ease:'power2.out',scrollTrigger:{trigger:el,start:'top 88%',once:true}},o)));
+  up('.rv');
+  G.set('.tr',{x:-20,opacity:0});G.set('.rc,.ph,.rh',{y:30,opacity:0});
+  ScrollTrigger.batch('.tr',{start:'top 92%',once:true,onEnter:b=>G.to(b,{x:0,opacity:1,duration:.5,stagger:.06})});
+  ScrollTrigger.batch('.rc,.ph,.rh',{start:'top 92%',once:true,onEnter:b=>G.to(b,{y:0,opacity:1,duration:.6,stagger:.1,ease:'power2.out'})});
+ }
+}
+}
+</script>
+</body>
+</html>
