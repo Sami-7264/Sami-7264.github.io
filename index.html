@@ -600,11 +600,23 @@ const P=[
  role:"AI Engineer · Upwork client engagement",
  win:["lead-agent","intake","qualifying"],type:"chat",
  msgs:[["Lead","Looking to buy in the next 3 months",0,0],["AI agent","Great. What price range and area?",1,1],["Lead","Around 450k, north side",0,2],["AI agent","Are you pre-approved for a mortgage?",1,3],["Agent","Lead qualified · ready for CRM follow-up",1,4]],
- steps:[["A new lead comes in","A buyer or seller enquiry reaches the agent's business."],["The agent asks the right questions","Timeline, budget and area, in a natural conversation."],["Answers are captured","The lead's details are collected as they reply."],["It checks readiness","Financing and urgency are confirmed."],["The lead is handed over","Qualified leads go to the agent. Next phase: CRM drip nurture."]],
+ steps:[["A new lead comes in","A buyer or seller enquiry reaches the agent's business."],["The agent asks the right questions","Timeline, budget and area, in a natural conversation."],["Answers are captured","The lead's details are collected as they reply."],["It checks readiness","Financing and urgency are confirmed. Buyers branch into primary residence or investment."],["The lead is handed over","Qualified leads go to the agent and into the CRM drip nurture."]],
  ch:"The agent was spending time on leads that weren't ready to buy or sell, and replies to new enquiries were slow.",
- built:["Lead intake and qualification agent","Built in Claude Projects and ChatGPT","Question flow for timeline, budget, area and financing","Planned next: CRM lead automation with drip nurture and a social content engine"],
+ built:["Lead intake and qualification agent","Built in Claude Projects and ChatGPT","Question flow for timeline, budget, area and financing","Buyer branch for primary residence vs investment","Feeds the real estate workflow automation (CRM capture and drip nurture)"],
  res:"Every new lead gets an instant, consistent first conversation, so the agent spends time on the ready ones.",
- chips:["ChatGPT","Claude Projects","Prompt design","CRM automation"]}
+ chips:["ChatGPT","Claude Projects","Prompt design","CRM automation"]},
+{id:"real-estate-workflow-automation",cat:["ai","int"],t:"Real estate workflow automation",lab:"RE WORKFLOW",ln:["Workflow automation","Lofty CRM · ChatGPT · Claude","Delivered"],
+ tools:"Lofty CRM · Typeform · Chatbase · ChatGPT · Claude Projects",d:"End-to-end lead capture, drip nurture and social content automation for a US real estate agent at eXp Realty.",
+ role:"AI Engineer · Upwork client engagement",
+ win:["re-workflow","lead-to-nurture","active"],type:"flow",
+ nodes:[["WB","Website","lead form","#f3c66b",14,18,0],["TF","CMA form","Typeform","#f3c66b",14,46,0],["CB","Chatbase","chatbot","#f3c66b",14,74,0],["LF","Lofty CRM","lead captured","#9ec5ff",39,46,1],["QL","AI qualifier","home / invest","#c7a8ff",62,22,2],["DR","Drip","auto nurture","#9be7c1",86,22,3],["SC","Content AI","topics + scripts","#f3a4c8",62,74,4],["RC","Recorded","social posts","#9be7c1",86,74,4]],
+ wires:[[0,3,1],[1,3,1],[2,3,1],[3,4,2],[4,5,3],[6,7,4]],
+ log:["lead in: CMA request via Typeform","lofty: contact created + tagged","buyer branch: investment","drip: investor sequence started","content: 5 topics + scripts ready to record"],
+ steps:[["Leads come in from every channel","The website, the CMA request form on Typeform and the Chatbase chatbot all capture enquiries."],["Each lead lands in Lofty CRM","Contacts are created automatically, so nothing is typed in by hand."],["The AI qualifies and routes","Buyers branch into primary residence or investment so follow-up fits their goal."],["Drip nurture runs on its own","Each lead gets an automatic follow-up sequence until they are ready to talk."],["Content keeps the pipeline warm","A social content agent plans topics and writes scripts the agent records herself."]],
+ ch:"Leads arrived from the website, CMA requests and a chatbot, follow-up depended on manual work, and there was no steady plan for social content.",
+ built:["Lofty CRM lead capture from the website, Typeform CMA form and Chatbase","Automatic drip nurture sequences in Lofty","Lead qualification agent with a primary residence vs investment buyer branch","Social content agent for topics and recordable scripts (no AI avatar video)","Built in Claude Projects and ChatGPT, then handed over to the agent"],
+ res:"Every lead is captured, qualified and nurtured automatically, and the agent has a ready content plan to record.",
+ chips:["Lofty CRM","Typeform","Chatbase","ChatGPT","Claude Projects","Workflow automation"]}
 ];
 const TOOLS=["OpenAI API","Realtime API","Whisper","RAG","Tool calling","Vapi","LiveKit","Twilio","SAM3","TypeScript","Node.js","AdonisJS","Express","PHP","Laravel","Python","FastAPI",".NET Core","React","Next.js","Vue.js","Capacitor","MySQL","PostgreSQL","SQL Server","Elasticsearch","Socket.IO","Stripe Connect","WhatsApp API","Meta APIs","GoHighLevel","Docker","Kubernetes","GCP","AWS","Linux"];
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
