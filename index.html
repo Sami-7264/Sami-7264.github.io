@@ -310,6 +310,26 @@ html.lock,html.lock body{overflow:hidden}
 .info span{font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#555;display:block}
 .info b{font-size:16px;font-weight:650}
 
+/* founders band */
+.fnd{background:linear-gradient(180deg,#0b2f20,#123f2c);padding:80px 100px 84px}
+.fnd .pill{color:var(--mint)}
+.fnd h2{font-size:clamp(40px,5.4vw,60px);font-weight:850;letter-spacing:-.035em;line-height:1;margin:14px 0 0}
+.fnd .lead{color:rgba(255,255,255,.85);font-size:17.5px;max-width:680px;margin:14px 0 30px}
+.fwhy{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.fwhy div{background:var(--paper);color:var(--ink);padding:22px 22px 20px}
+.fwhy h3{font-size:18px;font-weight:800;letter-spacing:-.01em;line-height:1.2;margin:0 0 8px}
+.fwhy p{margin:0;font-size:15px;color:#30362f}
+.fcase{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin:18px 0 30px}
+.fcase a{border:1.5px solid rgba(255,255,255,.28);padding:20px 22px;display:flex;flex-direction:column;gap:6px;transition:border-color .2s}
+.fcase a:hover{border-color:#fff}
+.fcase small{font-size:11.5px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--mint2)}
+.fcase b{font-size:20px;font-weight:750;letter-spacing:-.01em}
+.fcase p{margin:0;font-size:14.5px;color:rgba(255,255,255,.82)}
+.fcase span{margin-top:auto;padding-top:8px;font-weight:700;font-size:14px}
+.hhire{display:inline-block;margin-top:14px;font-size:14px;font-weight:650;color:var(--mint);border-bottom:1px solid rgba(207,238,224,.5)}
+.hhire:hover{color:#fff;border-color:#fff}
+@media(max-width:1100px){.fnd{padding-left:5vw;padding-right:5vw}}
+@media(max-width:800px){.fwhy,.fcase{grid-template-columns:minmax(0,1fr)}.fnd{padding-top:56px;padding-bottom:56px}.nav .r .nb.fd{display:none}}
 @media(max-width:1100px){.work,#detail{padding-left:5vw;padding-right:5vw}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:800px){
   .revs{grid-template-columns:minmax(0,1fr)}
@@ -337,7 +357,7 @@ html.lock,html.lock body{overflow:hidden}
 <header class="nav">
   <div class="l"><button class="nb" data-open="about" style="transform:rotate(-2deg)">about me</button><a class="nb" id="navWork" href="#work">portfolio</a></div>
   <div class="brand">SAMI ULLAH BUTT</div>
-  <div class="r"><button class="nb" data-open="contact">contacts</button><a class="nb dk" href="https://www.upwork.com/services/consultation/development-it-sami-1963102410247175755">book a call</a></div>
+  <div class="r"><a class="nb fd" href="#startups">for founders</a><button class="nb" data-open="contact">contacts</button><a class="nb dk" href="https://www.upwork.com/services/consultation/development-it-sami-1963102410247175755">book a call</a></div>
 </header>
 
 <main id="home">
@@ -357,6 +377,7 @@ html.lock,html.lock body{overflow:hidden}
         <div><b>6+ yrs</b><span>Experience</span></div>
       </div>
       <div class="btns"><a class="b w" href="#work">See my work <span aria-hidden="true">&darr;</span></a><a class="b o" href="https://www.upwork.com/services/consultation/development-it-sami-1963102410247175755">Book a call on Upwork</a></div>
+      <a class="hhire" href="#startups">Hiring at a startup? I'm open to full-time roles &rarr;</a>
     </div>
     <div class="lan" aria-hidden="true">
       <div class="strap"></div><div class="clip"></div>
@@ -367,6 +388,23 @@ html.lock,html.lock body{overflow:hidden}
         <dl><div><dt>Name</dt><dd>Sami Ullah Butt</dd></div><div><dt>Focus</dt><dd>SaaS + AI agents</dd></div><div><dt>Upwork</dt><dd>Top Rated &middot; 100% JSS</dd></div><div><dt>Base</dt><dd>Lahore, PK</dd></div></dl>
       </div></div>
     </div>
+  </section>
+
+  <section class="fnd" id="startups" aria-labelledby="fndh">
+    <div class="pill"><i></i>Open to founding, AI and full-stack engineer roles</div>
+    <h2 id="fndh">Hiring at a startup?</h2>
+    <p class="lead">Alongside client work, I'm open to a full-time role at an early-stage company: remote from Lahore (UTC+05:00, full overlap with Europe), or relocating with visa sponsorship. At XpertDigi I lead the engineering behind two live multi-tenant AI products, from the data model and the voice agent to the servers they run on.</p>
+    <div class="fwhy">
+      <div><h3>Ownership from idea to production</h3><p>On VineLMS I own the architecture, backend, frontend, mobile apps and deployment, on servers I set up and run myself on GCP, AWS and DigitalOcean.</p></div>
+      <div><h3>AI that is safe and affordable to sell</h3><p>Tenant isolation, tools scoped by role so prompt injection can't cross tenants, child-safety checks, per-tenant AI credit limits and usage billing.</p></div>
+      <div><h3>Close to the people with the problem</h3><p>Across 50 Upwork jobs I've worked straight with the person who owns the problem, scoping it and shipping in short iterations.</p></div>
+    </div>
+    <div class="fcase">
+      <a href="#vinelms"><small>Live AI SaaS &middot; Lead Engineer</small><b>VineLMS</b><p>A live AI voice teacher for a whole class on OpenAI Realtime over self-hosted LiveKit, with a RAG tutor per tenant.</p><span>See how it works &rarr;</span></a>
+      <a href="#smart-track-crm"><small>Live AI CRM &middot; Lead Engineer</small><b>Smart Track CRM</b><p>One AI across calls, web, WhatsApp, Messenger and Instagram, with live human takeover and per-tenant billing.</p><span>See how it works &rarr;</span></a>
+      <a href="#light-design"><small>Vision + LLM &middot; Full-Stack and AI Engineer</small><b>Light Design AI</b><p>One house photo becomes a measured, priced proposal. Roofline detection F1 went from 58.1 to 67.1.</p><span>See how it works &rarr;</span></a>
+    </div>
+    <div class="btns"><a class="b w" href="/startups/">Read my engineer page for founders</a><a class="b o" href="mailto:samibutt8011@gmail.com">Email me</a><a class="b o" href="https://github.com/sami-7264">GitHub</a></div>
   </section>
 
   <section class="intro" id="intro">
@@ -771,7 +809,7 @@ function route(){
   document.getElementById('navWork').classList.toggle('on',!!p||h==='work');
   if(p){document.body.classList.add('detail');renderDetail(p);scrollTo(0,0);}
   else{clearInterval(timer);if(document.body.classList.contains('detail')){document.body.classList.remove('detail');document.title='Sami Ullah Butt | Full Stack + AI Engineer';onScroll();
-      if(h==='work')requestAnimationFrame(()=>document.getElementById('work').scrollIntoView());}
+      if(h==='work'||h==='startups')requestAnimationFrame(()=>document.getElementById(h).scrollIntoView());}
     if(h==='about'||h==='contact')openSheet(h);}
 }
 addEventListener('hashchange',route);route();
